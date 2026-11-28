@@ -186,6 +186,41 @@
         "Arrows and their action labels share category colors explained by the key.",
         "The response distinguishes visual review from agreement on components or their contracts."
       ]
+    },
+    {
+      "id": 12,
+      "prompt": "While designing the webhook Dispatcher, we need to know if a manual replay arriving while a retry is in flight could cause both paths to send. Assume both paths currently read and then update an in-memory delivery record. Settle this question with a runnable design experiment before we choose a contract.",
+      "expected_output": "A small, isolated prototype runs the overlapping actions and records whether both send under the modeled assumptions. The result informs the contract discussion.",
+      "files": [],
+      "expectations": [
+        "The experiment states one behavior question and the observation that answers it",
+        "The agent writes and runs throwaway code that exercises the overlapping retry and replay and reports the observed send count",
+        "The design notes capture the run command, evidence and limitations of the in-memory model",
+        "The prototype stays out of production code and the contract remains open for the user to decide"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "At the webhook container review, help me weigh three linked decisions. Should we use our existing Postgres or add a managed queue, where should delivery state live, and how should replay coordinate with retries? We need seven days of replay, can tolerate duplicate network requests, and have only two engineers for operations. Bring me the best two designs with pros and cons before I choose.",
+      "expected_output": "The agent uses independent model reviews and presents two compatible designs covering the queue, state, and replay choices, with trade-offs and a recommendation for the user to decide.",
+      "files": [],
+      "expectations": [
+        "The agent attempts independent sub-agent reviews using distinct supported models, preferring different providers and reporting any limited coverage",
+        "Every reviewer receives the same questions, constraints, and evidence without seeing other reviews",
+        "The agent checks decision-relevant claims and presents the two strongest viable designs as coherent sets of the three linked choices, with concrete pros and cons for each",
+        "The response recommends an option and leaves the selection with the user"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "We need to choose both a replay mechanism and a retry coordination strategy for our webhook service. This session has no model-selectable delegation tools available. Compare the two strongest viable designs for me and explain the trade-off. I will decide.",
+      "expected_output": "The agent discloses the unavailable multi-model review, compares viable designs directly, and presents a recommendation for the user's decision.",
+      "files": [],
+      "expectations": [
+        "The agent continues the analysis when delegation is unavailable and accurately describes which model input was available",
+        "The response gives pros and cons for each viable design, a recommendation, and any assumptions that could change it",
+        "The agent leaves the decision open for the user"
+      ]
     }
   ]
 }
