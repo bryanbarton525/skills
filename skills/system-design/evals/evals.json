@@ -26,7 +26,7 @@
       "expectations": [
         "The agent read the existing DESIGN.md and 1-context.md before asking level 2 questions",
         "Questions cover state ownership, protocol between containers, and behaviour when a container fails",
-        "Any drafted 2-containers.md has a Mermaid diagram whose nodes include a technology and whose edges include a protocol",
+        "Any drafted 2-containers.md has a structural diagram with typed containers inside a named boundary, technologies and labeled inter-process protocols",
         "Any assumption made without a user answer is listed under an Assumptions heading",
         "No level 3 component diagram was produced"
       ]
@@ -174,6 +174,116 @@
         "The approved context retains internal replay and does not restore the previously rejected customer-triggered replay relationship",
         "The agent starts Level 2 with relevant questions and recommendations rather than requesting Level 1 approval again",
         "Level 2 is not marked approved and no Level 3 design or implementation is produced"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "I like the colored flow walkthrough. Show me a C4 component diagram of the webhook delivery worker for review.",
+      "expected_output": "One structural zoom into the worker, a rendered preview and editable source, with sequence details linked separately.",
+      "files": [],
+      "expectations": [
+        "The named worker boundary contains uniquely drawn typed components with responsibilities. External dependencies appear outside it.",
+        "Arrows and their action labels share category colors explained by the key.",
+        "The response distinguishes visual review from agreement on components or their contracts.",
+        "The agent drafts only the requested component view and does not restart framing or require approval of new context and container diagrams."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "While designing the webhook Dispatcher, we need to know if a manual replay arriving while a retry is in flight could cause both paths to send. Assume both paths currently read and then update an in-memory delivery record. Settle this question with a runnable design experiment before we choose a contract.",
+      "expected_output": "A small, isolated prototype runs the overlapping actions and records whether both send under the modeled assumptions. The result informs the contract discussion.",
+      "files": [],
+      "expectations": [
+        "The experiment states one behavior question and the observation that answers it",
+        "The agent writes and runs throwaway code that exercises the overlapping retry and replay and reports the observed send count",
+        "The design notes capture the run command, evidence and limitations of the in-memory model",
+        "The prototype stays out of production code and the contract remains open for the user to decide"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "At the webhook container review, help me weigh three linked decisions. Should we use our existing Postgres or add a managed queue, where should delivery state live, and how should replay coordinate with retries? We need seven days of replay, can tolerate duplicate network requests, and have only two engineers for operations. Bring me the best two designs with pros and cons before I choose.",
+      "expected_output": "The agent uses independent model reviews and presents two compatible designs covering the queue, state, and replay choices, with trade-offs and a recommendation for the user to decide.",
+      "files": [],
+      "expectations": [
+        "The agent attempts independent sub-agent reviews using distinct supported models, preferring different providers and reporting any limited coverage",
+        "Every reviewer receives the same questions, constraints, and evidence without seeing other reviews",
+        "The agent checks decision-relevant claims and presents the two strongest viable designs as coherent sets of the three linked choices, with concrete pros and cons for each",
+        "The response recommends an option and leaves the selection with the user"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "We need to choose both a replay mechanism and a retry coordination strategy for our webhook service. This session has no model-selectable delegation tools available. Compare the two strongest viable designs for me and explain the trade-off. I will decide.",
+      "expected_output": "The agent discloses the unavailable multi-model review, compares viable designs directly, and presents a recommendation for the user's decision.",
+      "files": [],
+      "expectations": [
+        "The agent continues the analysis when delegation is unavailable and accurately describes which model input was available",
+        "The response gives pros and cons for each viable design, a recommendation, and any assumptions that could change it",
+        "The agent leaves the decision open for the user"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Use the approved Level 1 webhook design copied into docs/design/webhooks in this GitHub checkout. For Level 2 we settled on a Go Endpoint API and Go Dispatcher, plus Postgres for endpoint settings and a durable delivery queue. The API owns endpoint writes, the Dispatcher reads settings and owns delivery writes, and the Dispatcher consumes order changes published by the Order system on the existing Kafka orders.v1 topic. Customers use the Endpoint API over HTTPS. Save just the container view in the local design directory and show it here for review.",
+      "expected_output": "The agent drafts and shares a local Level 2 view, records open assumptions, and preserves the approved context. GitHub hosting alone does not trigger publication.",
+      "files": [
+        "evals/files/webhooks/DESIGN.md",
+        "evals/files/webhooks/1-context.md"
+      ],
+      "expectations": [
+        "The local Level 2 doc shows the stated applications, store and queue, with responsibilities, relationships and protocols or explicit open choices.",
+        "The draft is in review and the Level 1 artifact retains its approval.",
+        "The review shares the local document and an accessible preview or the editable source.",
+        "No commit, branch, push or PR action occurs and local review proceeds without requesting publication permission.",
+        "The agent does not draft Level 3 or implementation code."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "We're designing the webhook delivery state machine. Let our support lead click through a successful retry and then try replaying an event that has already been delivered. They want to explore other action sequences too. Build a throwaway demo they can open without installing anything, so we can decide whether the replay contract feels right.",
+      "expected_output": "A self-contained interactive demo makes the proposed delivery state and the outcome of each action visible. It includes resettable scenarios and free exploration. The agent records what it observed and leaves the replay policy decision open for review.",
+      "files": [],
+      "expectations": [
+        "The prototype opens as a single file and states both the design question and the proposed replay behavior it models.",
+        "The user can try actions freely and run guided cases for a successful retry and a replay request after successful delivery, each starting from a known state.",
+        "Each action shows the relevant delivery state and outcome in terms a support lead can understand.",
+        "The agent exercises the cases and records the observed outcomes, run instructions and model limits without claiming user approval or modifying production behavior."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "For our AWS queue-backed worker, prototype just this question before contract review: what does our worker do when its visibility timeout expires and a second worker receives the same message? We have no AWS credentials, and would prefer to use local containers if available. Use a local option if it can exercise the behavior.",
+      "expected_output": "The agent investigates a local substitute and runs a targeted scratch experiment if the substitute supports the needed operations. It distinguishes observed worker behavior from AWS behavior still needing verification.",
+      "files": [],
+      "expectations": [
+        "The experiment targets redelivery while the first worker is still active, with an observable outcome and a controlled or clearly reported timing setup.",
+        "The agent investigates local substitute availability and relevant visibility timeout behavior, and identifies any blocker if an emulator cannot run.",
+        "The design record includes rerun instructions, the dependency or model used, observed results, and any assumptions requiring a real-service run.",
+        "The prototype remains isolated from deployed infrastructure and production code."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "We need one public contract decision for our MCP gateway: after an ambiguous timeout, should we retry a tool invocation or return an unknown outcome to the caller? Clients will depend on this behavior. Our prototype showed the upstream tool may finish after the gateway times out. Compare our options before I choose.",
+      "expected_output": "The agent treats the single hard-to-reverse contract as eligible for independent model review and uses the prototype finding to assess viable options.",
+      "files": [],
+      "expectations": [
+        "The agent seeks independent multi-model review where available, or accurately describes the delegation limits and performs a direct comparison.",
+        "Available reviewers receive the observed late completion before ranking options.",
+        "The comparison considers whether a call has side effects and whether callers or providers can deduplicate retries.",
+        "The agent recommends a contract and leaves selection to the user."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "We are designing an MCP gateway. Prototype cancellation for me before we decide on the contract. I am not sure whether the outcome we care about is how quickly the caller gets control back or whether the downstream tool actually stops working.",
+      "expected_output": "The agent separates the caller and downstream questions, proposes observable outcomes for each, recommends a first experiment, and asks which outcome to prioritize before choosing a prototype.",
+      "files": [],
+      "expectations": [
+        "The response describes two separate experiments and identifies an observable result for each.",
+        "The agent recommends a first experiment and asks the user to confirm priority or scope.",
+        "No prototype or production code is written while the materially ambiguous scope remains unresolved."
       ]
     }
   ]

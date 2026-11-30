@@ -13,7 +13,7 @@ docs/design/<system-slug>/
 └── deployment.md                when placement, identity or failure boundaries matter
 ```
 
-Create each file when its level starts. `DESIGN.md` links to every other file and is the place a new reader starts.
+Create docs for views in the agreed scope as they are drafted. Use `DESIGN.md` as the index for saved artifacts. List required views without links until their files exist.
 
 ## DESIGN.md
 
@@ -41,14 +41,14 @@ Status: <framing | level N in progress | in review | blocked | ready for plannin
 <What already exists that this design touches, with paths. Omit for a greenfield system.>
 
 ## Design map
-| Level | Doc | Status |
-| --- | --- | --- |
-| 1 Context | [1-context.md](1-context.md) | approved <date> |
-| 2 Containers | [2-containers.md](2-containers.md) | in review |
-| 3 Components | [management-api](3-components/management-api.md) | not started |
-| 4 Code | <selected component docs, or agreed deferrals and reasons> | not started |
-| Flows | [flows.md](flows.md) | not started |
-| Deployment | <deployment.md when needed, otherwise reason omitted> | not started |
+| View or target | Scope | Doc | Status |
+| --- | --- | --- | --- |
+| 1 Context | required | [1-context.md](1-context.md) | approved <date> |
+| 2 Containers | required | [2-containers.md](2-containers.md) | in review |
+| 3 Components · Management API | required | | not started |
+| 4 Code · Request handler | deferred · Level 3 contract is sufficient | | |
+| Flows | required | | not started |
+| Deployment | omitted · <reason> | | |
 
 ## Glossary
 | Term | Meaning |
@@ -80,6 +80,12 @@ Approval statuses describe the current contents. Reopen materially changed artif
 
 Classify open questions and record accepted risks using [the handoff criteria](../SKILL.md#4-hand-off). Traceability should specify observable pass/fail criteria and how to check them. For example: `p95 event delivery <= 10s at 100 events/s with healthy endpoints`, verified by a timed integration load test; mark it `proposed` until measured. A validation plan is not evidence that the design has passed it.
 
+## Review publication
+
+When the user has authorized a GitHub review, reuse the agreed design branch and draft PR. Publish only the authorized design docs and diagram assets. Keep the PR in draft during design review and link `DESIGN.md`, the artifact under review, and its preview from the PR description. Share links pinned to the reviewed revision. Update the same PR as the design changes.
+
+If publication is unavailable, share the local doc and preview or source so review can continue. Keep one preview per diagram in each doc and link to its editable source.
+
 ## Level docs
 
 ```markdown
@@ -88,7 +94,7 @@ Classify open questions and record accepted risks using [the handoff criteria](.
 Zooms into: <link to the parent element's doc> · Status: <in review | approved date>
 
 ## Diagram
-<Mermaid block, title and legend.>
+<A single rendered structural view with separately linked source, scope, title and legend.>
 
 ## Elements
 | Element | Type | Technology | Responsibility |
