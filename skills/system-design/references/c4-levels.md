@@ -4,9 +4,9 @@ Each level zooms into one element of the level above. Read the section for the l
 
 ## Diagram conventions (all levels)
 
-Use editable Graphviz DOT and a rendered SVG by default for structural views. Use the repository’s established renderer if it can reproduce the same conventions. Keep one box per element in a view. Put the name, C4 type, known technology and one-line responsibility on the box. Give an undecided technology an explicit review note.
+Use editable Graphviz DOT and a rendered SVG by default for structural views. Use the repository’s established renderer if it can reproduce the same conventions. Keep one box per element in a view. Put the name, C4 type and one-line responsibility on the box. Show relevant technology for containers and lower-level elements when it helps identify the element. Give an undecided technology an explicit review note.
 
-Use rounded boxes with dark text on white. Fill elements in scope pale blue (#d7eaf8), neighbours grey (#edf0f3), and outline the named parent boundary in blue (#41769b). Put the view type, subject and key on the image. Draw a directed arrow from the dependent element to its dependency. Label it with the action and the protocol for inter-process communication. Match the action label to the arrow color. For platform architectures use purple (#703b89) for publication/configuration, blue (#145886) for access, green (#146451) for execution and brown (#8b4a13) for state. Choose meaningful categories once per project and carry the same key across views. Labels must convey the meaning in greyscale.
+Use rounded boxes with dark text on white. Fill elements in scope pale blue (#d7eaf8), neighbours grey (#edf0f3), and outline the named parent boundary in blue (#41769b). Put the view type, subject and key on the image. Draw each directional relationship from the subject of the action to its target. Label the arrow with the action and give inter-process relationships a protocol. Use sequence views for message order and responses. Match the action label to the arrow color. For platform architectures use purple (#703b89) for publication/configuration, blue (#145886) for access, green (#146451) for execution and brown (#8b4a13) for state. Choose meaningful categories once per project and carry the same key across views. Labels must convey the meaning in greyscale.
 
 Level 1 shows one product with its people and neighbours. Level 2 opens the product into applications and stores. Each level 3 view opens one named container. Each level 4 view opens one named component into code elements. Use separate linked sequence or path drawings for a time-ordered journey. Keep a prototype code view explicitly scoped to its example.
 
@@ -30,7 +30,7 @@ When presenting several levels together, lead with a zoom overview. Select one t
 - What happens to users when each external system is unavailable?
 - What is explicitly out of scope for this design?
 
-**Exit checks.** Every person and external system has a labelled relationship to the system. Every goal in `DESIGN.md` is visible as at least one relationship. The boundary answers "do we build this or use it" for every named technology in the proposed solution.
+**Exit checks.** Every person and external system has a labelled relationship to the system. The core user goals are represented by system relationships. Carry quality attributes into the acceptance criteria and the views where their mechanisms are visible. The boundary answers "do we build this or use it" for every named technology in the proposed solution.
 
 ## Level 2: Containers
 
@@ -49,11 +49,11 @@ When presenting several levels together, lead with a zoom overview. Select one t
 - How is it deployed, configured, upgraded and observed?
 - For an adopted platform, which parts are configured and which are extended with custom code?
 
-**Exit checks.** Every level 1 relationship lands on a specific container. Every container has a technology, one owner of each store is identified, and every edge has a protocol. A request for the main scenario can be traced container to container.
+**Exit checks.** Every level 1 relationship lands on a specific container. Every container has a technology, one owner of each store is identified, and every inter-process edge has a protocol. A request for the main scenario can be traced container to container.
 
 ## Level 3: Components
 
-**Scope.** Inside one container: the major structural parts, their responsibilities and their interfaces. Run once per container the team builds. A container that is adopted unmodified, or a plain data store, needs no component diagram; record that choice.
+**Scope.** Inside one container: the major structural parts, their responsibilities and their interfaces. Cover each custom container in the agreed Level 3 scope. Record why other containers can stop at Level 2.
 
 **Elements.** Component: a module, package or group of code behind an interface, such as an API handler set, a reconciler, a domain service, a repository, an adapter to an external system. Neighbouring containers appear as single boxes.
 

@@ -13,7 +13,7 @@ docs/design/<system-slug>/
 └── deployment.md                when placement, identity or failure boundaries matter
 ```
 
-Create each file when its level starts. `DESIGN.md` links to every other file and is the place a new reader starts.
+Create docs for views in the agreed scope as they are drafted. Use `DESIGN.md` as the index for saved artifacts. List required views without links until their files exist.
 
 ## DESIGN.md
 
@@ -41,14 +41,14 @@ Status: <framing | level N in progress | in review | blocked | ready for plannin
 <What already exists that this design touches, with paths. Omit for a greenfield system.>
 
 ## Design map
-| Level | Doc | Status |
-| --- | --- | --- |
-| 1 Context | [1-context.md](1-context.md) | approved <date> |
-| 2 Containers | [2-containers.md](2-containers.md) | in review |
-| 3 Components | [management-api](3-components/management-api.md) | not started |
-| 4 Code | <selected component docs, or agreed deferrals and reasons> | not started |
-| Flows | [flows.md](flows.md) | not started |
-| Deployment | <deployment.md when needed, otherwise reason omitted> | not started |
+| View or target | Scope | Doc | Status |
+| --- | --- | --- | --- |
+| 1 Context | required | [1-context.md](1-context.md) | approved <date> |
+| 2 Containers | required | [2-containers.md](2-containers.md) | in review |
+| 3 Components · Management API | required | | not started |
+| 4 Code · Request handler | deferred · Level 3 contract is sufficient | | |
+| Flows | required | | not started |
+| Deployment | omitted · <reason> | | |
 
 ## Glossary
 | Term | Meaning |
@@ -82,7 +82,9 @@ Classify open questions and record accepted risks using [the handoff criteria](.
 
 ## Review publication
 
-Keep the current design on the review branch/draft PR described in `SKILL.md`. Each level doc shows each diagram once. When embedding a rendered preview, keep editable diagram source in a separate linked source file. The PR description links to `DESIGN.md`, the current review level and its image. Push updated diagrams and docs together before requesting the next review. List existing unreviewed diagrams as candidates, not approved levels.
+When the user has authorized a GitHub review, reuse the agreed design branch and draft PR. Publish only the authorized design docs and diagram assets. Keep the PR in draft during design review and link `DESIGN.md`, the artifact under review, and its preview from the PR description. Share links pinned to the reviewed revision. Update the same PR as the design changes.
+
+If publication is unavailable, share the local doc and preview or source so review can continue. Keep one preview per diagram in each doc and link to its editable source.
 
 ## Level docs
 
