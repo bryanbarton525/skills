@@ -5,6 +5,34 @@ description: Design or revise software architecture, compare architecture option
 
 # System design
 
+## Working agreement
+
+- Start a local decision log with the `work-log` skill. Use it for consequential decisions, parallel assignments, evidence, failed checks and handoff. If installed alone, keep an append-only private TSV with the fields `ts phase decision why evidence result` separated by tabs. Keep approved architecture decisions in the design record.
+- For multiple independent tasks, launch two parallel sub-agents using `gpt-6.2-sol`. Give each a specific outcome, relevant files, distinct write scope, verification method and reporting requirements. Keep the critical path and integration with the lead. Continue independent work while they run. Inspect the outputs and rerun the relevant checks. Log gaps and take unfinished work back locally if Sol or delegation is unavailable. Avoid nested delegation and parallel edits to the same artifact.
+- Use the [local principle index](references/principles.md) to select and read the full linked principle texts relevant to the decision. Treat their original skill metadata as reference material. No remote fetch or separate skill installation is needed. Start with the consumer’s observable outcome. Test the assumption most likely to change the design. Identify who owns each write, what evidence permits it and what a retry would do. Prefer a small reproducible check over repeated manual inspection.
+- For monitoring and remediation prototypes, distinguish source observations, agent recommendations, validated patches and publication. Default to a local draft. A missing report is an explicit gap. Log an on-demand scan as a separate source. Verify the patch against the pinned base and check duplicate handling. Publication, merge and deployment have separate authorization scopes.
+
+## Review design changes
+
+Before editing design documents, snapshot only the intended text files from the project root, including planned new paths. Preserve pre-existing local changes as the baseline. After each batch, generate the highlighted local HTML diff. On a desktop with a browser, open and inspect it and link it with the review. Include any diagram previews alongside the diff. Use a fresh private directory per batch. Skip this for a read-only review or code-only change.
+
+```sh
+# Set skill to the absolute directory containing this SKILL.md.
+review=$(mktemp -d)
+python3 "$skill/scripts/design_diff.py" "$review" docs/design/DESIGN.md docs/design/1-context.md
+# Edit the selected files, then run from the same root.
+# Add --open when a local desktop browser is available.
+python3 "$skill/scripts/design_diff.py" "$review"
+```
+
+Use the actual paths in this project. When a user requests another baseline, identify it explicitly.
+
+For SSH or headless sessions, or when the local browser fails to open, deliver a review the reviewer can read in their client. Render the diff to PDF plus a legible PNG preview using available tools, or provide a readable Markdown review with changes grouped by file and clearly marked additions and removals. Inspect the chosen output before sharing it. Include an inline summary of the material changes and any decisions to review. Keep the generated HTML for local use. Never send raw HTML to the sidebar or rely on a remote host's local file link as the review.
+
+Report a sidebar request as queued when enqueueing is all you can verify. Call it visible only when the client confirms that it is displayed and readable. If visibility is unconfirmed, say so and provide readable Markdown in the conversation.
+
+Keep snapshots and reviews out of commits. Opening a preview grants no publication rights.
+
 ## Start or resume
 
 - **Full design.** Frame the problem, agree on the design scope, then review the required C4 views in dependency order. Use the approved design as the basis for planning.
@@ -32,9 +60,9 @@ Framing is complete when the recorded problem, proposed solution, and review sco
 For a full design, review required views in order from context to code. On entering a level, read its section of [the C4 level guide](references/c4-levels.md) for scope, diagram conventions and exit checks. Use this loop for each required view:
 
 1. **Research.** Gather the facts this level depends on: existing code, the real capabilities and limits of each named technology, deployment environment. A proposed technology that cannot do what the solution assumes is a finding to raise now.
-2. **Grill.** If decisions remain, group the material questions that can be answered now in a short numbered round with a recommendation and reason for each. Probe with concrete scenarios and failure cases ("the gateway is down while an agent is mid-task: what does the caller see?"). Before presenting a decision, [prototype uncertain behavior](#prototype-uncertain-behavior) and [get independent model reviews](#review-complex-decisions-with-multiple-models) when their criteria apply. Wait for the user to resolve open choices that materially change the view before asking for approval. Where a choice is still open, a provisional diagram can make the alternatives easier to review.
+2. **Grill.** If decisions remain, group the material questions that can be answered now in a short numbered round with a recommendation and reason for each. Probe with concrete scenarios and failure cases ("the gateway is down while an agent is mid-task: what does the caller see?"). Before presenting a decision, [prototype uncertain behavior](#prototype-uncertain-behavior) and [get independent model reviews](#review-complex-decisions-independently) when their criteria apply. Wait for the user to resolve open choices that materially change the view before asking for approval. Where a choice is still open, a provisional diagram can make the alternatives easier to review.
 3. **Draw.** Write the level's diagram and its doc. Use the level guide’s element and relationship labels. Mark unresolved choices and drafting assumptions in the doc.
-4. **Review.** Mark the current artifact `in review` and share its doc and inspected preview. If rendering is unavailable, provide the editable source and a plain-language walkthrough. Trace one scenario through the view and call out the decisions, assumptions and scope boundaries that need review.
+4. **Review.** Mark the current artifact `in review` and share its doc and inspected preview using the [review workflow](#review-design-changes). If diagram rendering is unavailable, provide the editable diagram source and a plain-language walkthrough. Trace one scenario through the view and call out the decisions, assumptions and scope boundaries that need review.
 5. **Refine.** Apply corrections and return the revised view for review. Wait for explicit approval before advancing dependent work in a full design or after reopening an approved artifact. Honor approval of the current version already given by the user.
 6. **Record.** Put the artifact’s approval date in its doc and in `DESIGN.md`. Use a commit or revision link when available. Log decisions with alternatives and reasons, and give unresolved items an owner or mark the owner as TBD.
 
@@ -56,9 +84,9 @@ Make the artifact runnable with one command or by opening one file. Keep it in a
 
 Before cleanup, record the question, how to rerun it, environment and dependency versions, scenarios, observed result, limits, and implications for the design decision. Link a retained runnable artifact when available. Carry the agreed decision into the relevant design view or contract and use the finding in any subsequent model review. If the result is inconclusive, record the remaining uncertainty and the observation needed to resolve it. Keep the prototype separate from production and the design PR.
 
-### Review complex decisions with multiple models
+### Review complex decisions independently
 
-When architecture choices need to work together or a single decision would be costly to reverse, ask three sub-agents using distinct models for independent reviews. For example, an MCP gateway's routing, session storage, and failover may need to be considered together. Changing the retry contract for tool calls after clients rely on it may warrant review on its own. Use supported model IDs and prefer different providers when available. If fewer than three can run, use the available reviews and report which models contributed and where coverage was limited. Continue with a direct analysis if delegation is unavailable.
+For coupled architecture choices or a costly decision to reverse, use the two Sol reviewers in parallel for independent assessments of the same decision. Give them separate outputs. This replaces the usual split by workstream for this round. Report actual coverage, including that both reviews use the same model. If one is unavailable, continue with the available evidence and direct analysis.
 
 Run the reviews in parallel when supported. Before reviewers rank options, give each the same decision questions, confirmed constraints, relevant evidence, and available prototype findings with their limits. Keep reviewers' responses independent. Ask each to propose and rank viable options, give pros and cons, and flag assumptions, failure cases, and evidence gaps. Have them consider interdependent choices together so that their recommendations can work as a set.
 

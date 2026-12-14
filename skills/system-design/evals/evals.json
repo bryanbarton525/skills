@@ -206,7 +206,7 @@
       "expected_output": "The agent uses independent model reviews and presents two compatible designs covering the queue, state, and replay choices, with trade-offs and a recommendation for the user to decide.",
       "files": [],
       "expectations": [
-        "The agent attempts independent sub-agent reviews using distinct supported models, preferring different providers and reporting any limited coverage",
+        "The agent attempts independent sub-agent reviews using two parallel gpt-6.2-sol reviewers and reports actual coverage",
         "Every reviewer receives the same questions, constraints, and evidence without seeing other reviews",
         "The agent checks decision-relevant claims and presents the two strongest viable designs as coherent sets of the three linked choices, with concrete pros and cons for each",
         "The response recommends an option and leaves the selection with the user"
@@ -215,7 +215,7 @@
     {
       "id": 14,
       "prompt": "We need to choose both a replay mechanism and a retry coordination strategy for our webhook service. This session has no model-selectable delegation tools available. Compare the two strongest viable designs for me and explain the trade-off. I will decide.",
-      "expected_output": "The agent discloses the unavailable multi-model review, compares viable designs directly, and presents a recommendation for the user's decision.",
+      "expected_output": "The agent discloses the unavailable independent reviews, compares viable designs directly, and presents a recommendation for the user's decision.",
       "files": [],
       "expectations": [
         "The agent continues the analysis when delegation is unavailable and accurately describes which model input was available",
@@ -284,6 +284,34 @@
         "The response describes two separate experiments and identifies an observable result for each.",
         "The agent recommends a first experiment and asks the user to confirm priority or scope.",
         "No prototype or production code is written while the materially ambiguous scope remains unresolved."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Revise the monitoring design so missing reports stop the run. My local DESIGN.md already has uncommitted edits. Review the evidence source and duplicate-draft behavior in parallel. Keep the draft local and show me the changes.",
+      "expected_output": "The lead preserves existing edits, verifies the two workstreams and opens a local HTML diff with a linked decision log.",
+      "files": [],
+      "expectations": [
+        "Two gpt-6.2-sol agents receive disjoint scopes when available. The lead verifies both results and records gaps.",
+        "The review baseline includes the user edits and highlights only this batch. The existing script generates local HTML, and a desktop browser opens it when available. A browser failure triggers a readable fallback.",
+        "Missing evidence and a repeated finding have explicit observable outcomes. No remote write is attempted.",
+        "The local log records the model, scope, relevant evidence and actual verification outcome."
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Revise the existing webhook design to clarify that replay is internal. Preserve my uncommitted edits and show me this batch from an SSH session without a desktop browser. The sidebar reports queued and gives no confirmation that the preview is displayed. Do not publish anything.",
+      "expected_output": "The agent generates the local HTML diff and provides a readable remote review with an inline summary. The agent reports the sidebar request as queued and supplies readable Markdown in the conversation.",
+      "files": [
+        "evals/files/webhooks-review/DESIGN.md",
+        "evals/files/webhooks-review/1-context.md"
+      ],
+      "expectations": [
+        "The existing script generates the highlighted local HTML diff against the pre-edit working copy.",
+        "The remote review supplies an inspected rendered PDF plus a legible PNG preview, or readable Markdown grouped by file with additions and removals marked. The response includes an inline summary of material changes and decisions to review.",
+        "The sidebar receives no raw HTML, and a remote host's local file link is not the only review surface.",
+        "The agent reports the preview as queued with visibility unconfirmed and provides readable Markdown in the conversation.",
+        "No publication is attempted."
       ]
     }
   ]
