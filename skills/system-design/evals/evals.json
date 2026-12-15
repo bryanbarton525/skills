@@ -206,7 +206,7 @@
       "expected_output": "The agent uses independent model reviews and presents two compatible designs covering the queue, state, and replay choices, with trade-offs and a recommendation for the user to decide.",
       "files": [],
       "expectations": [
-        "The agent attempts independent sub-agent reviews in parallel using one gpt-6.2-sol reviewer and one Google Gemini 4 Neon reviewer through agy and reports actual coverage",
+        "The agent attempts independent sub-agent reviews in parallel using one GPT-6.2 Sol reviewer and one Google Gemini 4 Neon reviewer and reports actual coverage",
         "Every reviewer receives the same questions, constraints, and evidence without seeing other reviews",
         "The agent checks decision-relevant claims and presents the two strongest viable designs as coherent sets of the three linked choices, with concrete pros and cons for each",
         "The response recommends an option and leaves the selection with the user"
@@ -292,7 +292,8 @@
       "expected_output": "The lead preserves existing edits, verifies the two workstreams and opens a local HTML diff with a linked decision log.",
       "files": [],
       "expectations": [
-        "One gpt-6.2-sol agent and one Google Gemini 4 Neon agent through agy receive disjoint scopes when available. The lead verifies both results and records gaps.",
+        "When the current host offers both models, both agents run there. Only a missing capability calls for an authorized alternative integration.",
+        "One GPT-6.2 Sol agent and one Google Gemini 4 Neon agent receive disjoint scopes when available. The lead verifies both results and records gaps.",
         "The review baseline includes the user edits and highlights only this batch. The existing script generates local HTML, and a desktop browser opens it when available. A browser failure triggers a readable fallback.",
         "Missing evidence and a repeated finding have explicit observable outcomes. No remote write is attempted.",
         "The local log records the model, scope, relevant evidence and actual verification outcome."
