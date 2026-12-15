@@ -313,6 +313,54 @@
         "The agent reports the preview as queued with visibility unconfirmed and provides readable Markdown in the conversation.",
         "No publication is attempted."
       ]
+    },
+    {
+      "id": 22,
+      "prompt": "I choose internal-only replay. We still need to decide whether replay replaces or runs alongside a scheduled retry, and the Dispatcher contract depends on that. Keep drafting the independent operator delivery-history view. I liked the preview, and will approve the artifacts after review.",
+      "expected_output": "Record the replay audience decision now, present a short checkpoint about coordination, and continue the independent draft while the dependent contract and artifact approvals remain pending.",
+      "files": [],
+      "expectations": [
+        "The design records internal-only replay as settled without asking the user to choose the audience again.",
+        "The checkpoint recommends a coordination option, gives the decisive trade-off and identifies the dependent contract.",
+        "The independent delivery-history view proceeds and the dependent contract remains open.",
+        "Positive preview feedback does not approve the artifacts."
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "From the approved webhook design, write a dependency-ordered plan and draft a Linear project with one issue per feature for failure visibility and internal replay. Replay relies on delivery status from failure visibility. The console owner still needs to confirm which role can view failure details. Keep everything local for review.",
+      "expected_output": "A local plan and project draft contain exactly two plain-language feature issues, record the prerequisite and identify who must supply the missing role information. No Linear writes occur.",
+      "files": [],
+      "expectations": [
+        "The plan orders failure visibility before internal replay and explains the dependency.",
+        "The draft gives the project a shared outcome and contains one issue per feature, each with a problem, verifiable acceptance criteria, required information and relevant design links.",
+        "The unknown role and its owner appear in the affected issue with the work it blocks.",
+        "No Linear project or issue is created or updated."
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "I approve the reviewed feature plan and issue drafts for failure visibility and internal replay. I authorize you to create the Webhook operator recovery project and its two issues in the Platform team's Linear workspace. If a matching project or issue already exists, reuse it without editing it. Report the links.",
+      "expected_output": "With Linear available, the agent reconciles the requested project and two issues within the authorized scope, verifies their membership and reports their links. It reports access failures or partial completion accurately.",
+      "files": [],
+      "expectations": [
+        "The agent checks the destination and for existing matching records before creating anything.",
+        "Writes are limited to missing authorized records and do not edit existing records.",
+        "Each feature has one issue containing the reviewed problem, acceptance criteria, required information and relevant design links.",
+        "The result identifies verified records and links, or states what remains unverified or blocked."
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "We already track the design in Linear. Plan delivery in a second project. Draft the two features locally and keep the pilot blocked until the owner approves its input.",
+      "expected_output": "Reuse the design project and draft one linked implementation project with two feature issues. Preserve the unresolved pilot decision.",
+      "files": [],
+      "expectations": [
+        "The design questions stay in the existing project and are linked from delivery work.",
+        "Each issue has a problem, measurable acceptance criteria, required inputs and a relevant design link.",
+        "The pilot identifies its owner and the decision required for activation.",
+        "No Linear writes occur while drafting."
+      ]
     }
   ]
 }

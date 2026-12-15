@@ -44,6 +44,12 @@ Research facts and cite the evidence that affects the design. Recommend answers 
 
 Use local docs and accessible previews as the default review surface. When the user authorizes a design branch or draft PR, follow [the publication workflow](references/design-docs.md#review-publication) within that scope.
 
+### Confirm decisions as they arise
+
+At the point where a material choice affects the next work, give the user a short checkpoint with the decision, your recommendation and why, the viable alternative when relevant, and the work that depends on the answer. Group related choices when they need to be settled together. Record the user's explicit choice and rationale in the relevant design section as soon as it is settled, and link the decision log entry or evidence when available. Reuse choices already given. Keep unanswered choices open and label any reversible drafting assumptions.
+
+Continue independent research, drafts, and reviews while an answer is pending. Hold only work that requires the unresolved choice or artifact approval. Silence, feedback on presentation, and permission to draft leave the decision or approval pending. A settled choice applies to that choice. Record artifact approval separately for the version and scope the user explicitly approves.
+
 ## 1. Frame
 
 For a full design, write two statements with the user before drafting the context view.
@@ -108,6 +114,6 @@ Finish `DESIGN.md` with a build order derived from the dependency direction in t
 
 Mark the design `ready for planning` only when the agreed review scope has current approval and each blocker is resolved or explicitly accepted by the user as a risk. If reviews are pending, keep the design `in review` once the required artifacts are drafted. For each accepted risk, record the uncertainty, impact, owner, validation step and the work it must precede; planning must respect that dependency. If a blocker remains unaccepted, keep the status `blocked` and identify the evidence or decision needed. Deferred implementation details carry an owner and the work they affect.
 
-Write `plan.md` or production code when the user asks, using this design set as the starting point. Throwaway prototypes can run during design to gather evidence for decisions.
+When the user asks for a plan or Linear handoff, follow [feature planning](references/feature-planning.md) to turn the design into a dependency-ordered `plan.md` and prepare one human-readable Linear issue per feature. Keep design decisions and implementation features in separate linked projects when planning both, unless the user requests a shared project. Create or update Linear projects and issues only within the user’s authorized write scope. While design review is pending, draft independent portions if requested and label the work that depends on outstanding decisions. Write production code when the user asks. Throwaway prototypes can run during design to gather evidence for decisions.
 
 When implementation later contradicts the design, update the affected diagram and doc in the same change so the design set stays a true map of the code.
